@@ -13,29 +13,17 @@ This is a work in progress Archipelago implementation (V0.2.0) for Earth Defense
 
 ## Requirements
 
-<<<<<<< HEAD
 - Windows
 - An installation of EDF5 (Steam)
 - The latest version of Archipelago (https://github.com/ArchipelagoMW/Archipelago/releases)
 - The EDF5 AP World file (https://github.com/Sleeperbix/EDF5-AP-World/releases)
-=======
-- Windows (Linux is not currently supported)
-- An installation of EDF5 (Steam)
-- The latest version of Archipelago
-- The EDF5 APWorld file
->>>>>>> fa8ccde9cf6d5fee667a17210aeafb60e5464e8c
 - A spare save slot in EDF5 (preferably not slot 4)
 - An existing save file that has unlocked Hardest and Inferno **(if you want to play with Hardest and Inferno checks)**
 
 ## Setup
 
-<<<<<<< HEAD
 - Download the latest version of Archipelago.
 - Install edf5.apworld either by double-clicking the AP World file, or through the Archipelago Launcher.
-=======
-- Download the latest version of Archipelago (https://github.com/ArchipelagoMW/Archipelago/releases).
-- Install edf5.apworld (either by double-clicking the APWorld file, or through the Archipelago Launcher). The latest version can be found here (https://github.com/Sleeperbix/EDF5-AP-World/releases)
->>>>>>> fa8ccde9cf6d5fee667a17210aeafb60e5464e8c
 - Generate a YAML file through the Options Creator in the Archipelago Launcher, or open Generate Template Options also within the Archipelago Launcher (and edit that template in an editor of your choice).
 - Provide the generated YAML file to whoever is generating your APWorld, or save it inside the players folder.
 - If you are generating the world, press Generate in the Archipelago Launcher (with your YAML file in the players folder).
@@ -66,16 +54,11 @@ Checks are awarded for completing missions on each difficulty that you set in yo
 So to summarise:
 - One general completion check.
 - One check for each enabled difficulty and selected class.
-<<<<<<< HEAD
 
 The amount of checks depends on what difficulties and classes you have selected.
 
 The formula, if you will, is **110 + ((110 x D) x C)**, with D being difficulties and C being classes.
 
-=======
-
-The amount of checks depends on what difficulties and classes you have selected. The formula, if you will, is **110 + ((110 x D) x C)**, with D being difficulties and C being classes.
->>>>>>> fa8ccde9cf6d5fee667a17210aeafb60e5464e8c
 For example:
 - Playing as Ranger and Air Raider with Hardest difficulty: 110 + ((110 x 4) x 2) = 990 checks.
 - Playing as Fencer with Hard difficulty: 110 + ((110 x 3) x 1) = 440 checks.
@@ -109,24 +92,16 @@ I haven’t noticed any major issues as a result of this from testing, but I fin
 
 ## Known Issues
 
-<<<<<<< HEAD
 - There is no weapon logic for each mission, so some missions might be difficult to complete if the seed only gives you 'unsuitable' weapons (e.g. you only have short range weapons when you need to destroy a teleportation ship).
 - Some seeds will place Mission 109 in one of your starter missions, resulting in a very short game.
 - Weapon and armor logic only applies for Hardest and Inferno missions.
 - If you close the EDF5 Client and then open another save file, the game will likely crash on opening the mission menu. The game will return to normal after restarting though.
 - If you try to go into Mission Pack 1 or 2 on your EDF5-AP save and open the mission menu, the game will crash if the client is open (although this is expected as Mission Packs 1 and 2 aren’t supported).
-=======
-- Certain missions as Air Raider might be difficult, as the logic doesn’t currently give you 'required' items to beat specific missions (e.g. a weapon/vehicle to shoot Teleportation Ships from underneath, weapons that are suitable for underground missions).
-- Fencer can currently receive weapons that require Air Raider’s targeting tools as randomised items. I will remove these by default in an update in the future, but give the option to re-enable them for players using mods that remove the targeting tool requirement (e.g. Class Addons - Fencer No Beacon Addon).
-- If you close the EDF5 Client and then open another save file, the game will likely crash on opening the mission menu. The game will return to normal after restarting though.
-- If you try to go into Mission Pack 1 or 2 on your EDF5-AP save and open the mission menu, the game will crash (if the client is open). Although this is expected as Mission Packs 1 and 2 aren’t supported.
->>>>>>> fa8ccde9cf6d5fee667a17210aeafb60e5464e8c
 
 ## Future Plans
 
 I intend to add a number of features to this AP implementation in the future, such as:
 
-<<<<<<< HEAD
 - A separate EDF5 mod that speeds up missions in specific ways (e.g. making NPCs move faster), lists recommended weapon and armor, and lists enemies in the mission
 - Additional mission/weapon logic for each of the classes
 - An option to remove armor and weapon crates (so you can only use weapons you receive from AP)
@@ -135,16 +110,6 @@ I intend to add a number of features to this AP implementation in the future, su
 - Other victory conditions (e.g. collecting X ‘EDF Emblems’ to win)
 - An option to choose what difficulty you must clear Mission 110 on to win
 - Ingame AP messages
-=======
-- Checks for killing quantities of enemies (e.g. 100 Ants, 1,000 Bees, 2,500 Spiders etc.)
-- Quicker missions (likely modding each mission to reduce the amount of time waiting for dialogue to finish, if possible)
-- Additional mission/weapon logic (Air Raider and Fencer need some attention for certain weapons and missions)
-- Add an option to remove underground missions from the item pool (mostly for Air Raider players who really love air strikes)
-- An option to remove armor and weapon drops (or ignore them)
-- Progressive weapons (as opposed to specific weapons as items)
-- Classes as items (for games with more than one class enabled, you have to unlock them)
-- Other victory conditions (e.g. collecting X ‘EDF Emblems’ to win)
->>>>>>> fa8ccde9cf6d5fee667a17210aeafb60e5464e8c
 - Deathlink
 - Traps and other useful items (e.g. fully restore armor in mission)
 
