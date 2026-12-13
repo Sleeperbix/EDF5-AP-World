@@ -1,7 +1,9 @@
-# This file uses Ranger's armour
+# This file uses Ranger's armour for the armor recommendations
 
-# Map Types
-# ---
+# --------- #
+# Map Types #
+# --------- #
+
 # base (inside)
 # base (outside)
 # housing complex
@@ -20,6 +22,78 @@
 # plain
 # countryside
 
+# ----------- #
+# Enemy Types #
+# ----------- #
+
+# Name                  EDF5 UI Name                            EDF5 Memory Name
+# Ant                   (Aggressive Alien Species Alpha)        [GiantAnt]
+# Mother Monster        (Mother Monster)                        [GiantAntQueen]
+# Spider                (Aggressive Alien Species Beta)         [GiantSpider]
+# King                  (King)                                  [BigGiantSpider]
+# Roller                (Aggressive Alien Species Gamma)        [Dango]
+# Aranea                (Aranea)                                [Nephila]
+# Bee                   (Flying Aggressor)                      [GiantBee]
+# Queen                 (Queen)                                 [GiantBeeQueen]
+# Tadpole               (Tadpole)                               [Dragon]
+# Giant Tadpole         (Giant Tadpole)                         [DragonAce]
+# Colonist              (Colonist)                              [Frog]
+# Cosmonaut             (Cosmonaut)                             [Grey]
+# Drone                 (Drone)                                 [GoldUfo]
+# Red Drone             (Red Drone)                             [GoldUfoAce]
+# Type 2 Drone          (Type 2 Drone)                          [ImperialUfo]
+# Imperial Drone        (Imperial Drone)                        [ImperialUfoAce]
+# Shield Bearer         (Shield Bearer)                         [ShieldBearer]
+# Deroy                 (Deroy)                                 [Deiroi]
+# Hive                  (Hive)                                  [HornetNest]
+# Teleportation Device  (Teleportation Device)                  [AntHill]
+# Teleportation Ship    (Teleportation Ship)                    [Carrier1]
+# Teleportation Anchor  (Teleportation Anchor)                  [TeleportationAnchor]
+# Outpost Base          (Outpost Base)                          [Fortress]
+# Erginus               (Erginus)                               [Monster501]
+# Archelus              (Archelus)                              [Monster504]
+# Mothership            (Mothership)                            [MotherShip]
+# Silver Man            (Silver Man)                            [BigGreyBoss]
+
+
+UNDERGROUND_MISSIONS = {2, 18, 32, 33, 34, 52, 81, 86, 91, 99}
+
+MISSION_ENEMIES = {
+                "Ant", "Mother Monster", "Spider", "King", "Roller", "Aranea", "Bee", "Queen", "Tadpole", "Giant Tadpole",
+                "Colonist", "Cosmonaut", "Drone", "Red Drone", "Type 2 Drone", "Imperial Drone", "Shield Bearer", "Deroy", "Hive",
+                "Teleportation Device", "Teleportation Ship", "Teleportation Anchor", "Outpost Base", "Erginus", "Archelus", "Mothership", "Silver Man"
+                }
+
+ENEMY_NAME_MAPPING = {
+    "AntHill" : "Teleportation Device",
+    "BigGiantSpider": "King",
+    "BigGreyBoss": "Silver Man",
+    "Carrier1": "Teleportation Ship",
+    "Dango": "Roller",
+    "Deiroi": "Deroy",
+    "DragonAce": "Giant Tadpole",
+    "Dragon": "Tadpole",
+    "Fortress": "Outpost Base",
+    "Frog": "Colonist",
+    "GiantAnt": "Ant",
+    "GiantAntQueen": "Mother Monster",
+    "GiantBee": "Bee",
+    "GiantBeeQueen": "Queen",
+    "GiantSpider": "Spider",
+    "GoldUfoAce": "Red Drone",
+    "GoldUfo": "Drone",
+    "Grey": "Cosmonaut",
+    "HornetNest": "Hive",
+    "ImperialUfoAce": "Imperial Drone",
+    "ImperialUfo": "Type 2 Drone",
+    "Monster501": "Erginus",
+    "Monster504": "Archelus",
+    "MotherShip": "Mothership",
+    "Nephila": "Aranea",
+    "ShieldBearer": "Shield Bearer",
+    "TeleportationAnchor": "Teleportation Anchor",
+}
+
 MISSION_TABLE = {
     1: {
         "name": "Today's Schedule",
@@ -35,6 +109,9 @@ MISSION_TABLE = {
         "a-inferno":    0,
         
         "map":          "base (inside)",
+        "enemies": {
+            "default":  []
+        }
     },
     2: {
         "name": "Escape from Darkness",
@@ -49,7 +126,10 @@ MISSION_TABLE = {
         "a-hardest":    3080,
         "a-inferno":    5320,   
         
-        "map":          "base (inside)",     
+        "map":          "base (inside)",
+        "enemies": {
+            "default":  ["Ant"]
+        }
     },    
     3: {
         "name": "Crisis in Base 228: Part 1",
@@ -65,6 +145,9 @@ MISSION_TABLE = {
         "a-inferno":    5389,
         
         "map":          "base (outside)",
+        "enemies": {
+            "default":  ["Ant"]
+        }
     },
     4: {
         "name": "Crisis in Base 228: Part 2",
@@ -80,6 +163,9 @@ MISSION_TABLE = {
         "a-inferno":    5459,        
         
         "map":          "base (outside)",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor"]
+        }
     },
     5: {
         "name": "Shattered Peace",
@@ -95,6 +181,9 @@ MISSION_TABLE = {
         "a-inferno":    5529,
         
         "map":          "housing complex",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor"]
+        }
     },   
     6: {
         "name": "Unidentified Flying Objects",
@@ -110,6 +199,9 @@ MISSION_TABLE = {
         "a-inferno":    5659,      
         
         "map":          "housing complex",  
+        "enemies": {
+            "default":  ["Drone"]
+        }
     },
     7: {
         "name": "The Quiet Threat",
@@ -125,6 +217,9 @@ MISSION_TABLE = {
         "a-inferno":    5668,       
         
         "map":          "industrial area",
+        "enemies": {
+            "default":  ["Drone"]
+        }
     },     
     8: {
         "name": "Monsters Attack!",
@@ -140,6 +235,9 @@ MISSION_TABLE = {
         "a-inferno":    5738,        
         
         "map":          "suburbs",
+        "enemies": {
+            "default":  ["Spider"]
+        }
     },       
     9: {
         "name": "Wedge of Destruction",
@@ -154,7 +252,10 @@ MISSION_TABLE = {
         "a-hardest":    3222,
         "a-inferno":    5808,    
         
-        "map":          "high rise (tracks)",    
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Spider", "Teleportation Anchor"]
+        }
     },   
     10: {
         "name": "Escape",
@@ -169,6 +270,9 @@ MISSION_TABLE = {
         "a-hardest":    3242,
         "a-inferno":    5878,
         "map":          "mountains",
+        "enemies": {
+            "default":  ["Ant"]
+        }
     },   
     11: {
         "name": "Burning Sky",
@@ -183,7 +287,10 @@ MISSION_TABLE = {
         "a-hardest":    3263,
         "a-inferno":    5947,     
         
-        "map":          "mountains",   
+        "map":          "mountains",
+        "enemies": {
+            "default":  ["Ant"]
+        }
     },   
     12: {
         "name": "Spreading Disaster",
@@ -199,6 +306,9 @@ MISSION_TABLE = {
         "a-inferno":    6017,        
         
         "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Spider"]
+        }
     },   
     13: {
         "name": "Turning Point",
@@ -214,6 +324,9 @@ MISSION_TABLE = {
         "a-inferno":    6088,        
         
         "map":          "suburbs",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Ship"]
+        }
     }, 
     14: {
         "name": "Extermination",
@@ -228,7 +341,10 @@ MISSION_TABLE = {
         "a-hardest":    3323,
         "a-inferno":    6157,   
         
-        "map":          "housing complex",     
+        "map":          "housing complex",
+        "enemies": {
+            "default":  ["Ant", "Spider"]
+        }
     },     
     15: {
         "name": "Destroy the Giant Ship",
@@ -238,12 +354,15 @@ MISSION_TABLE = {
         "w-hardest":    55,
         "w-inferno":    67,
         
-        "a-normal":     472,
-        "a-hard":       758,
-        "a-hardest":    3181,
-        "a-inferno":    5668,        
+        "a-normal":     548,
+        "a-hard":       935,
+        "a-hardest":    3344,
+        "a-inferno":    6227,        
         
         "map":          "europe",
+        "enemies": {
+            "default":  ["Ant", "Drone", "Colonist"]
+        }
     },   
     16: {
         "name": "Isolation",
@@ -258,7 +377,10 @@ MISSION_TABLE = {
         "a-hardest":    3364,
         "a-inferno":    6297,      
         
-        "map":          "europe",  
+        "map":          "europe",
+        "enemies": {
+            "default":  ["Colonist"]
+        }
     },   
     17: {
         "name": "Mastermind Revealed",
@@ -274,6 +396,9 @@ MISSION_TABLE = {
         "a-inferno":    6367,        
         
         "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Ant", "Colonist"]
+        }
     },   
     18: {
         "name": "Secret of the Cave",
@@ -288,7 +413,10 @@ MISSION_TABLE = {
         "a-hardest":    3405,
         "a-inferno":    6436,       
         
-        "map":          "cave (narrow)", 
+        "map":          "cave (narrow)",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Colonist"]
+        }
     },   
     19: {
         "name": "Eradication Plan",
@@ -303,7 +431,10 @@ MISSION_TABLE = {
         "a-hardest":    3425,
         "a-inferno":    6506,    
         
-        "map":          "high rise (tracks)",    
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Ant"]
+        }
     },
     20: {
         "name": "Encounters on Return",
@@ -319,6 +450,9 @@ MISSION_TABLE = {
         "a-inferno":    6576,        
         
         "map":          "coast",
+        "enemies": {
+            "default":  ["Ant"]
+        }
     },
     21: {
         "name": "Surprise Attack at Night",
@@ -333,14 +467,17 @@ MISSION_TABLE = {
         "a-hardest":    3466,
         "a-inferno":    6646,       
         
-        "map":          "industrial area", 
+        "map":          "industrial area",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Colonist"]
+        }
     },         
     22: {
         "name": "Scouting the Outpost",
         
         "w-normal":     7,
         "w-hard":       13,
-        "w-hardest":    76,
+        "w-hardest":    57,
         "w-inferno":    70,
         
         "a-normal":     616,
@@ -349,6 +486,9 @@ MISSION_TABLE = {
         "a-inferno":    6715,        
         
         "map":          "high rise (outpost)",
+        "enemies": {
+            "default":  ["Ant", "Drone"]
+        }
     },  
     23: {
         "name": "Mountain of Wedges",
@@ -363,7 +503,10 @@ MISSION_TABLE = {
         "a-hardest":    3507,
         "a-inferno":    6785,     
         
-        "map":          "mountains",   
+        "map":          "mountains",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Colonist", "Teleportation Anchor"]
+        }
     },   
     24: {
         "name": "The Landing Ships",
@@ -378,7 +521,10 @@ MISSION_TABLE = {
         "a-hardest":    3528,
         "a-inferno":    6856,     
         
-        "map":          "treatment plant",   
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Colonist"]
+        }
     },    
     25: {
         "name": "Reinvasion",
@@ -389,11 +535,14 @@ MISSION_TABLE = {
         "w-inferno":    72,
         
         "a-normal":     644,
-        "a-hard":       1256,
+        "a-hard":       1156,
         "a-hardest":    3547,
         "a-inferno":    6925,        
         
         "map":          "radio tower",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Drone"]
+        }
     },   
     26: {
         "name": "Artillery Unit",
@@ -408,13 +557,16 @@ MISSION_TABLE = {
         "a-hardest":    3568,
         "a-inferno":    6995,    
         
-        "map":          "housing complex",    
+        "map":          "housing complex",
+        "enemies": {
+            "default":  ["Colonist"]
+        }
     },   
     27: {
         "name": "Sniper Team",
         
         "w-normal":     8,
-        "w-hard":       13,
+        "w-hard":       15,
         "w-hardest":    58,
         "w-inferno":    73,
         
@@ -423,7 +575,10 @@ MISSION_TABLE = {
         "a-hardest":    3588,
         "a-inferno":    7065,      
         
-        "map":          "treatment plant",  
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Spider", "Colonist"]
+        }
     },
     28: {
         "name": "Red Drones",
@@ -438,7 +593,10 @@ MISSION_TABLE = {
         "a-hardest":    3609,
         "a-inferno":    7135,    
         
-        "map":          "high rise (tracks)",    
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Red Drone"]
+        }
     },
     29: {
         "name": "Iron Wall",
@@ -453,7 +611,10 @@ MISSION_TABLE = {
         "a-hardest":    3629,
         "a-inferno":    7204,    
         
-        "map":          "radio tower",    
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Colonist"]
+        }
     },    
     30: {
         "name": "Destroy the Outpost: Plan A",
@@ -469,6 +630,9 @@ MISSION_TABLE = {
         "a-inferno":    7274,        
         
         "map":          "high rise (outpost)",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Drone", "Colonist", "Teleportation Ship"]
+        }
     },    
     31: {
         "name": "Destroy the Outpost: Plan B",
@@ -483,7 +647,10 @@ MISSION_TABLE = {
         "a-hardest":    3670,
         "a-inferno":    7344,   
         
-        "map":          "high rise (outpost)",     
+        "map":          "high rise (outpost)",
+        "enemies": {
+            "default":  ["Ant", "Drone", "Colonist"]
+        }
     },
     32: {
         "name": "Cave Invasion Stage 1",
@@ -498,7 +665,10 @@ MISSION_TABLE = {
         "a-hardest":    3690,
         "a-inferno":    7414,      
         
-        "map":          "cave (narrow)",  
+        "map":          "cave (narrow)",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Colonist"]
+        }
     },
     33: {
         "name": "Cave Invasion Stage 2",
@@ -514,6 +684,9 @@ MISSION_TABLE = {
         "a-inferno":    7483,
         
         "map":          "cave (bridge)",
+        "enemies": {
+            "default":  ["Ant", "Spider"]
+        }
     },
     34: {
         "name": "Cave Invasion Final Stage",
@@ -529,6 +702,9 @@ MISSION_TABLE = {
         "a-inferno":    7553,        
         
         "map":          "cave (water)",
+        "enemies": {
+            "default": ["Ant", "Mother Monster", "Colonist"]
+        }
     },
     35: {
         "name": "Berth",
@@ -543,7 +719,10 @@ MISSION_TABLE = {
         "a-hardest":    3752,
         "a-inferno":    7624,   
         
-        "map":          "coast",     
+        "map":          "coast",
+        "enemies": {
+            "default":  ["Ant", "Drone", "Colonist", "Teleportation Ship"]
+        }
     },
     36: {
         "name": "Flying Killers",
@@ -558,7 +737,11 @@ MISSION_TABLE = {
         "a-hardest":    3771,
         "a-inferno":    7693,   
         
-        "map":          "housing complex",     
+        "map":          "housing complex",
+        "enemies": {
+            "default": ["Bee"],
+            "hardest": ["Queen"],
+        }
     },
     37: {
         "name": "Monster Elimination Plan",
@@ -573,7 +756,11 @@ MISSION_TABLE = {
         "a-hardest":    3792,
         "a-inferno":    7763,       
         
-        "map":          "treatment plant", 
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Erginus"]
+        }
+        
     },
     38: {
         "name": "Plain of Conflict",
@@ -589,6 +776,9 @@ MISSION_TABLE = {
         "a-inferno":    7833, 
         
         "map":          "plain",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Drone", "Colonist", "Mother Monster"]
+        }
     },
     39: {
         "name": "Current Headquarters",
@@ -603,7 +793,10 @@ MISSION_TABLE = {
         "a-hardest":    3833,
         "a-inferno":    7903,   
         
-        "map":          "countryside",     
+        "map":          "countryside",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Bee", "Colonist", "Drone", "Teleportation Ship"]
+        }
     },
     40: {
         "name": "Brutal Battlefield",
@@ -618,7 +811,10 @@ MISSION_TABLE = {
         "a-hardest":    3853,
         "a-inferno":    7972,   
         
-        "map":          "radio tower",     
+        "map":          "radio tower",  
+        "enemies": {
+            "default":  ["Drone", "Ant", "Colonist", "Spider", "Mother Monster", "Teleportation Ship", "Red Drone"]
+        }   
     },
     41: {
         "name": "Assaulting the Outpost",
@@ -634,6 +830,9 @@ MISSION_TABLE = {
         "a-inferno":    8042,      
         
         "map":          "high rise (outpost)",  
+        "enemies": {
+            "default":  ["Drone", "Colonist", "Outpost Base", "Ant"]
+        }
     },
     42: {
         "name": "Saving Europe: Operation 1",
@@ -649,6 +848,9 @@ MISSION_TABLE = {
         "a-inferno":    8112,        
         
         "map":          "europe",
+        "enemies": {
+            "default":  ["Spider"]
+        }
     },
     43: {
         "name": "Saving Europe: Operation 2",
@@ -663,7 +865,10 @@ MISSION_TABLE = {
         "a-hardest":    3914,
         "a-inferno":    8182,       
         
-        "map":          "europe", 
+        "map":          "europe",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor", "Spider", "Drone"]
+        }
     },
     44: {
         "name": "Culling the FLying-Type",
@@ -679,6 +884,9 @@ MISSION_TABLE = {
         "a-inferno":    8251,        
         
         "map":          "suburbs",
+        "enemies": {
+            "default":  ["Bee", "Queen"]
+        }
     },
     45: {
         "name": "Brutal Battlefield",
@@ -693,7 +901,10 @@ MISSION_TABLE = {
         "a-hardest":    3955,
         "a-inferno":    8321,  
         
-        "map":          "radio tower",      
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Ship", "Spider", "Colonist"]
+        }    
     },
     46: {
         "name": "Giant Ship Attack: 2nd Attempt",
@@ -709,6 +920,9 @@ MISSION_TABLE = {
         "a-inferno":    8392,        
         
         "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Ant", "Colonist", "Cosmonaut"]
+        }
     },
     47: {
         "name": "Survivors",
@@ -723,7 +937,10 @@ MISSION_TABLE = {
         "a-hardest":    3995,
         "a-inferno":    8461,      
         
-        "map":          "treatment plant",  
+        "map":          "treatment plant",
+            "enemies": {
+            "default":  ["Cosmonaut"]
+        }
     },
     48: {
         "name": "The Flying Saucers",
@@ -738,7 +955,10 @@ MISSION_TABLE = {
         "a-hardest":    4016,
         "a-inferno":    8531,     
         
-        "map":          "radio tower",   
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Drone", "Type 2 Drone"]
+        }   
     },
     49: {
         "name": "Airborne Fighters: Part 1",
@@ -753,7 +973,10 @@ MISSION_TABLE = {
         "a-hardest":    4036,
         "a-inferno":    8601,     
         
-        "map":          "housing complex",   
+        "map":          "housing complex",
+        "enemies": {
+            "default":  ["Deroy"]
+        }
     },
     50: {
         "name": "Airborne Fighters: Part 2",
@@ -769,6 +992,9 @@ MISSION_TABLE = {
         "a-inferno":    8671,
         
         "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Deroy"]
+        }
     },
     51: {
         "name": "Attacking the Fleet",
@@ -783,7 +1009,10 @@ MISSION_TABLE = {
         "a-hardest":    4077,
         "a-inferno":    8740,    
         
-        "map":          "industrial area",    
+        "map":          "industrial area",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Ship", "Bee"]
+        }
     },
     52: {
         "name": "Underground Trap",
@@ -798,7 +1027,10 @@ MISSION_TABLE = {
         "a-hardest":    4097,
         "a-inferno":    8810,      
         
-        "map":          "cave (narrow)",  
+        "map":          "cave (narrow)",
+        "enemies": {
+            "default":  ["Ant", "Spider"]
+        }  
     },
     53: {
         "name": "The Army Group Raid",
@@ -813,7 +1045,10 @@ MISSION_TABLE = {
         "a-hardest":    4118,
         "a-inferno":    8880,    
         
-        "map":          "radio tower",    
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Cosmonaut", "Colonist"]
+        }
     },
     54: {
         "name": "Wire-puller",
@@ -828,7 +1063,10 @@ MISSION_TABLE = {
         "a-hardest":    4138,
         "a-inferno":    8950,    
         
-        "map":          "high rise (tracks)",    
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Ant", "Cosmonaut", "Mother Monster"]
+        }
     },
     55: {
         "name": "Hiding Behind the Web",
@@ -843,7 +1081,11 @@ MISSION_TABLE = {
         "a-hardest":    4159,
         "a-inferno":    9019,   
         
-        "map":          "high rise (tracks)",     
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Aranea"],
+            "hardest":  ["Teleportation Ship", "Spider"]
+        }
     },
     56: {
         "name": "Predators on Thread",
@@ -858,7 +1100,10 @@ MISSION_TABLE = {
         "a-hardest":    4179,
         "a-inferno":    9089,     
         
-        "map":          "radio tower",   
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Ant", "Aranea"]
+        }
     },
     57: {
         "name": "Scuffle in the City",
@@ -873,7 +1118,10 @@ MISSION_TABLE = {
         "a-hardest":    4200,
         "a-inferno":    9160,       
         
-        "map":          "europe", 
+        "map":          "europe",
+        "enemies": {
+            "default":  ["Cosmonaut"]
+        }
     },
     58: {
         "name": "Hidden Threat",
@@ -889,6 +1137,9 @@ MISSION_TABLE = {
         "a-inferno":    9229,        
         
         "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Aranea", "Spider", "Deroy"]
+        }
     },
     59: {
         "name": "Break the Barrier",
@@ -903,7 +1154,10 @@ MISSION_TABLE = {
         "a-hardest":    4240,
         "a-inferno":    9299,     
         
-        "map":          "high rise (tracks)",   
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Ant", "Shield Bearer", "Cosmonaut", "Colonist"]
+        }
     },
     60: {
         "name": "Mountain Investigation",
@@ -918,7 +1172,10 @@ MISSION_TABLE = {
         "a-hardest":    4260,
         "a-inferno":    9369,   
         
-        "map":          "mountains",    
+        "map":          "mountains",
+        "enemies": {
+            "default":  ["Bee", "Queen"]
+        }
     },
     61: {
         "name": "Destroy Large Flying Saucers",
@@ -933,7 +1190,10 @@ MISSION_TABLE = {
         "a-hardest":    4281,
         "a-inferno":    9439, 
         
-        "map":          "mountains",       
+        "map":          "mountains", 
+        "enemies": {
+            "default":  ["Ant", "Teleportation Ship", "Spider", "Bee"]
+        }      
     },
     62: {
         "name": "Sweeping Monster Balls",
@@ -949,6 +1209,9 @@ MISSION_TABLE = {
         "a-inferno":    9508,       
         
         "map":          "treatment plant", 
+        "enemies": {
+            "default":  ["Roller"]
+        }
     },
     63: {
         "name": "Recapturing the Industrial Area",
@@ -964,6 +1227,9 @@ MISSION_TABLE = {
         "a-inferno":    9578,        
         
         "map":          "industrial area",
+        "enemies": {
+            "default":  ["Colonist", "Cosmonaut", "Deroy", "Shield Bearer"]
+        }
     },
     64: {
         "name": "Winged Legion",
@@ -976,7 +1242,12 @@ MISSION_TABLE = {
         "a-normal":     1019,
         "a-hard":       2018,
         "a-hardest":    4342,
-        "a-inferno":    9648,        
+        "a-inferno":    9648,
+        
+        "map":          "high-rise (tracks)",
+        "enemies": {
+            "default":  ["Colonist", "Tadpole"]
+        }
     },
     65: {
         "name": "Landing Giant Ship",
@@ -991,7 +1262,10 @@ MISSION_TABLE = {
         "a-hardest":    4362,
         "a-inferno":    9718,      
         
-        "map":          "housing complex",  
+        "map":          "housing complex",
+        "enemies": {
+            "default":  ["Ant", "Shield Bearer", "Cosmonaut", "Roller", "Spider", "Type 2 Drone"]
+        }  
     },
     66: {
         "name": "Falling Monster Balls",
@@ -1006,7 +1280,10 @@ MISSION_TABLE = {
         "a-hardest":    4383,
         "a-inferno":    9787,   
         
-        "map":          "housing complex",     
+        "map":          "housing complex",
+        "enemies": {
+            "default":  ["Roller", "Teleportation Ship"]
+        }     
     },
     67: {
         "name": "Extraterrestrial Riders",
@@ -1021,7 +1298,10 @@ MISSION_TABLE = {
         "a-hardest":    4403,
         "a-inferno":    9857,     
         
-        "map":          "high rise (tracks)",   
+        "map":          "high rise (tracks)", 
+        "enemies": {
+            "default":  ["Cosmonaut"]
+        }  
     },
     68: {
         "name": "Crashing Giant Pylons",
@@ -1037,6 +1317,9 @@ MISSION_TABLE = {
         "a-inferno":    9928,        
         
         "map":          "radio tower",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor", "Spider", "Roller", "Bee", "Tadpole"]
+        }
     },
     69: {
         "name": "Enormous Mutants",
@@ -1052,6 +1335,9 @@ MISSION_TABLE = {
         "a-inferno":    9997,       
         
         "map":          "housing complex", 
+        "enemies": {
+            "default":  ["Spider", "King", "Cosmonaut"]
+        }
     },
     70: {
         "name": "Aircrafts",
@@ -1067,6 +1353,9 @@ MISSION_TABLE = {
         "a-inferno":    10067,    
         
         "map":          "treatment plant",    
+        "enemies": {
+            "default":  ["Imperial Drone"]
+        }
     },
     71: {
         "name": "Anchors Destruction Plan",
@@ -1081,7 +1370,10 @@ MISSION_TABLE = {
         "a-hardest":    4484,
         "a-inferno":    10137,    
         
-        "map":          "radio tower",    
+        "map":          "radio tower",   
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor", "Tadpole"]
+        } 
     },
     72: {
         "name": "Battle in the Fog",
@@ -1096,7 +1388,10 @@ MISSION_TABLE = {
         "a-hardest":    4505,
         "a-inferno":    10207,     
         
-        "map":          "radio tower",   
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Colonist", "Cosmonaut"]
+        }   
     },
     73: {
         "name": "Light Defenses",
@@ -1111,7 +1406,10 @@ MISSION_TABLE = {
         "a-hardest":    4525,
         "a-inferno":    10276,     
         
-        "map":          "industrial area",   
+        "map":          "industrial area",
+        "enemies": {
+            "default":  ["Ant", "Shield Bearer", "Teleportation Anchor", "Spider", "Bee"]
+        }   
     },
     74: {
         "name": "Flying Unit",
@@ -1126,7 +1424,11 @@ MISSION_TABLE = {
         "a-hardest":    4545,
         "a-inferno":    10346,     
         
-        "map":          "europe",   
+        "map":          "europe",
+        "enemies": {
+            "default":  ["Drone", "Red Drone", "Type 2 Drone", "Imperial Drone", "Bee", "Tadpole", "Giant Tadpole"],
+            "hardest":  ["Queen"]
+        }
     },
     75: {
         "name": "Fighters Ambush",
@@ -1142,6 +1444,10 @@ MISSION_TABLE = {
         "a-inferno":    10416,        
         
         "map":          "suburbs",
+        "enemies": {
+            "default":  ["Deroy", "Spider"],
+            "hardest":  ["Cosmonaut"]
+        }
     },
     76: {
         "name": "Sieged City",
@@ -1156,7 +1462,10 @@ MISSION_TABLE = {
         "a-hardest":    4586,
         "a-inferno":    10486,      
         
-        "map":          "housing complex",  
+        "map":          "housing complex",
+        "enemies": {
+            "default":  ["Ant", "Aranea", "Roller", "Spider"]
+        }  
     },
     77: {
         "name": "Doomed Queens",
@@ -1171,7 +1480,10 @@ MISSION_TABLE = {
         "a-hardest":    4607,
         "a-inferno":    10555,      
         
-        "map":          "coast",  
+        "map":          "coast",
+        "enemies": {
+            "default":  ["Queen", "Bee", "Colonist", "Cosmonaut"]
+        }  
     },
     78: {
         "name": "Monster Extermination",
@@ -1186,7 +1498,10 @@ MISSION_TABLE = {
         "a-hardest":    4627,
         "a-inferno":    10625,    
         
-        "map":          "suburbs",    
+        "map":          "suburbs",
+        "enemies": {
+            "default":  ["Ant", "Bee", "Roller"]
+        }    
     },
     79: {
         "name": "Reclaiming Base 228: Stage 1",
@@ -1201,7 +1516,10 @@ MISSION_TABLE = {
         "a-hardest":    4648,
         "a-inferno":    10696,   
         
-        "map":          "mountains",     
+        "map":          "mountains",
+        "enemies": {
+            "default":  ["Cosmonaut", "Ant", "Spider", "Colonist", "Tadpole"]
+        }
     },
     80: {
         "name": "Reclaiming Base 228: Stage 2",
@@ -1216,7 +1534,10 @@ MISSION_TABLE = {
         "a-hardest":    4667,
         "a-inferno":    10765,
         
-        "map":          "base (outside)",        
+        "map":          "base (outside)",
+        "enemies": {
+            "default":  ["Teleportation Anchor", "Ant", "Tadpole", "Spider", "Roller", "Cosmonaut", "Colonist"]
+        }        
     },
     81: {
         "name": "Reclaiming Base 228: Stage 3",
@@ -1231,7 +1552,10 @@ MISSION_TABLE = {
         "a-hardest":    4688,
         "a-inferno":    10835,       
         
-        "map":          "base (inside)", 
+        "map":          "base (inside)",
+        "enemies": {
+            "default":  ["Ant", "Colonist", "Roller", "Spider", "Cosmonaut"]
+        } 
     },
     82: {
         "name": "Reclaiming Base 228: Retreat",
@@ -1246,7 +1570,10 @@ MISSION_TABLE = {
         "a-hardest":    4708,
         "a-inferno":    10905,      
         
-        "map":          "base (outside)",  
+        "map":          "base (outside)",
+        "enemies": {
+            "default":  ["Colonist", "Ant", "Cosmonaut"]
+        }
     },
     83: {
         "name": "Defeat Archelus",
@@ -1261,7 +1588,10 @@ MISSION_TABLE = {
         "a-hardest":    4729,
         "a-inferno":    10975,     
         
-        "map":          "industrial area",   
+        "map":          "industrial area",
+        "enemies": {
+            "default":  ["Ant", "Archelus"]
+        }   
     },
     84: {
         "name": "City of Giant Pylons",
@@ -1276,7 +1606,10 @@ MISSION_TABLE = {
         "a-hardest":    4749,
         "a-inferno":    11044, 
         
-        "map":          "treatment plant",       
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor", "Spider", "Bee", "Roller", "Drone"]
+        }       
     },
     85: {
         "name": "Incoming Larvae",
@@ -1291,7 +1624,10 @@ MISSION_TABLE = {
         "a-hardest":    4769,
         "a-inferno":    11114,  
         
-        "map":          "treatment plant",      
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Tadpole", "Giant Tadpole"]
+        }      
     },
     86: {
         "name": "Secret in the Dark",
@@ -1306,7 +1642,10 @@ MISSION_TABLE = {
         "a-hardest":    4790,
         "a-inferno":    11184,       
         
-        "map":          "cave (bridge)", 
+        "map":          "cave (bridge)",
+        "enemies": {
+            "default":  ["Teleportation Device", "Ant", "Bee",]
+        }
     },
     87: {
         "name": "Approaching Monster Balls",
@@ -1321,7 +1660,10 @@ MISSION_TABLE = {
         "a-hardest":    4810,
         "a-inferno":    11254,     
         
-        "map":          "coast",   
+        "map":          "coast",
+        "enemies": {
+            "default":  ["Roller"]
+        }   
     },
     88: {
         "name": "Threads Everywhere",
@@ -1336,7 +1678,10 @@ MISSION_TABLE = {
         "a-hardest":    4831,
         "a-inferno":    11323,    
         
-        "map":          "treatment plant",    
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Ant", "Spider", "Teleportation Anchor", "Aranea"]
+        }
     },
     89: {
         "name": "Flying-type Extermination",
@@ -1352,6 +1697,9 @@ MISSION_TABLE = {
         "a-inferno":    11393,    
         
         "map":          "mountains",
+        "enemies": {
+            "default":  ["Hive", "Bee", "Queen", "Teleportation Anchor", "Spider", "Drone", "Ant"]
+        }
     },
     90: {
         "name": "Broken Land",
@@ -1366,7 +1714,10 @@ MISSION_TABLE = {
         "a-hardest":    4872,
         "a-inferno":    11464,     
         
-        "map":          "radio tower",   
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Deroy", "Spider", "Roller", "Ant", "Tadpole"]
+        }
     },
     91: {
         "name": "Sparkling Abyss",
@@ -1381,7 +1732,10 @@ MISSION_TABLE = {
         "a-hardest":    4891,
         "a-inferno":    11533,      
         
-        "map":          "cave (bridge)",  
+        "map":          "cave (bridge)",
+        "enemies": {
+            "default":  ["Cosmonaut", "Teleportation Device", "Roller", "Ant"]
+        } 
     },
     92: {
         "name": "Attack of the Flying Fleet",
@@ -1396,7 +1750,10 @@ MISSION_TABLE = {
         "a-hardest":    4912,
         "a-inferno":    11603,   
         
-        "map":          "high rise (tracks)",     
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Bee", "Tadpole", "Drone", "Type 2 Drone"]
+        }     
     },
     93: {
         "name": "Mountain Traps",
@@ -1411,7 +1768,10 @@ MISSION_TABLE = {
         "a-hardest":    4932,
         "a-inferno":    11673,   
         
-        "map":          "mountains",    
+        "map":          "mountains",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor", "Spider", "Aranea"]
+        }    
     },
     94: {
         "name": "Bloody Battle",
@@ -1426,7 +1786,10 @@ MISSION_TABLE = {
         "a-hardest":    4953,
         "a-inferno":    11743,    
         
-        "map":          "high rise (tracks)",    
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Cosmonaut", "Colonist", "Ant", "Teleportation Anchor", "Tadpole", "Spider"]
+        }    
     },
     95: {
         "name": "Drop Location",
@@ -1441,7 +1804,10 @@ MISSION_TABLE = {
         "a-hardest":    4973,
         "a-inferno":    11812,     
         
-        "map":          "mountains",   
+        "map":          "mountains",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor", "Spider", "Roller", "Deroy", "Bee"]
+        }   
     },
     96: {
         "name": "Land of Monsters",
@@ -1457,6 +1823,9 @@ MISSION_TABLE = {
         "a-inferno":    11882,        
         
         "map":          "industrial area",
+        "enemies": {
+            "default":  ["Ant", "Mother Monster", "Cosmonaut"]
+        }
     },
     97: {
         "name": "Steel Covered by Threads",
@@ -1472,6 +1841,9 @@ MISSION_TABLE = {
         "a-inferno":    11952,        
         
         "map":          "radio tower",
+        "enemies": {
+            "default":  ["Aranea", "King", "Spider", "Teleportation Anchor"]
+        }
     },
     98: {
         "name": "Coastal Defense Line",
@@ -1486,7 +1858,10 @@ MISSION_TABLE = {
         "a-hardest":    5034,
         "a-inferno":    12022,      
         
-        "map":          "coast",  
+        "map":          "coast",
+        "enemies": {
+            "default":  ["Drone", "Colonist", "Type 2 Drone", "Cosmonaut", "Imperial Drone", "Teleportation Ship", "Tadpole"]
+        }
     },
     99: {
         "name": "Intense Battle Underground",
@@ -1501,7 +1876,10 @@ MISSION_TABLE = {
         "a-hardest":    5055,
         "a-inferno":    12091,   
         
-        "map":          "cave (narrow)",     
+        "map":          "cave (narrow)",
+        "enemies": {
+            "default":  ["Ant", "Teleportation Anchor", "Roller", "Spider", "King"]
+        }     
     },
     100: {
         "name": "Greatest Final Confrontation",
@@ -1516,7 +1894,10 @@ MISSION_TABLE = {
         "a-hardest":    5075,
         "a-inferno":    12161,   
         
-        "map":          "plain",     
+        "map":          "plain",
+        "enemies": {
+            "default":  ["Erginus", "Cosmonaut", "Colonist", "Spider", "Ant", "Shield Bearer", "Bee", "Archelus", "Tadpole"]
+        }     
     },
     101: {
         "name": "Crumbling City",
@@ -1531,7 +1912,10 @@ MISSION_TABLE = {
         "a-hardest":    5096,
         "a-inferno":    12232,    
         
-        "map":          "high rise (tracks)",    
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Ant"]
+        }    
     },
     102: {
         "name": "Forced Entry",
@@ -1546,7 +1930,10 @@ MISSION_TABLE = {
         "a-hardest":    5115,
         "a-inferno":    12301,    
         
-        "map":          "coast",    
+        "map":          "coast",
+        "enemies": {
+            "default":  ["Shield Bearer", "Cosmonaut", "Teleportation Anchor", "Bee", "Ant", "Spider"]
+        }
     },
     103: {
         "name": "Tornado",
@@ -1561,7 +1948,10 @@ MISSION_TABLE = {
         "a-hardest":    5136,
         "a-inferno":    12371,    
         
-        "map":          "mountains",    
+        "map":          "mountains",
+        "enemies": {
+            "default":  ["Ant", "Colonist", "Spider", "Roller", "Tadpole"]
+        }    
     },
     104: {
         "name": "Against All Odds",
@@ -1576,7 +1966,10 @@ MISSION_TABLE = {
         "a-hardest":    5156,
         "a-inferno":    12441, 
         
-        "map":          "high rise (tracks)",       
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Teleportation Ship", "Bee", "Tadpole", "Roller", "Ant", "Cosmonaut"]
+        }
     },
     105: {
         "name": "Monster Banquet",
@@ -1591,7 +1984,11 @@ MISSION_TABLE = {
         "a-hardest":    5177,
         "a-inferno":    12511,     
         
-        "map":          "radio tower",   
+        "map":          "radio tower",
+        "enemies": {
+            "default":  ["Mother Monster", "Ant", "King", "Spider", "Queen", "Bee", "Colonist", "Erginus", "Giant Tadpole"],
+            "hardest":  ["Archelus"]
+        }   
     },
     106: {
         "name": "Suicide Squad",
@@ -1606,7 +2003,10 @@ MISSION_TABLE = {
         "a-hardest":    5197,
         "a-inferno":    12580,    
         
-        "map":          "treatment plant",    
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Bee", "Spider", "Roller", "Tadpole"]
+        }    
     },
     107: {
         "name": "Invader Assembly",
@@ -1621,7 +2021,10 @@ MISSION_TABLE = {
         "a-hardest":    5217,
         "a-inferno":    12650,     
         
-        "map":          "high rise (tracks)",   
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Teleportation Ship", "Ant", "Spider", "Roller", "Shield Bearer", "Drone", "Cosmonaut", "Colonist", "Type 2 Drone"]
+        }
     },
     108: {
         "name": "Scorched Earth",
@@ -1633,10 +2036,13 @@ MISSION_TABLE = {
         
         "a-normal":     1441,
         "a-hard":       2991,
-        "a-hardest":    5328,
+        "a-hardest":    5228,
         "a-inferno":    12720,   
         
-        "map":          "treatment plant",     
+        "map":          "treatment plant",
+        "enemies": {
+            "default":  ["Deroy", "Spider", "Type 2 Drone", "Cosmonaut", "Bee", "Queen", "Roller", "Tadpole", "Giant Tadpole", "Imperial Drone", "Teleportation Anchor", "Mother Monster", "King"]
+        }     
     },
     109: {
         "name": "No. 11",
@@ -1651,7 +2057,10 @@ MISSION_TABLE = {
         "a-hardest":    5299,
         "a-inferno":    12929,    
         
-        "map":          "suburbs",    
+        "map":          "suburbs",
+        "enemies": {
+            "default":  ["Mothership", "Teleportation Ship", "Ant", "Spider", "Roller", "Drone", "Colonist", "Cosmonaut", "Tadpole", "Giant Tadpole", "Type 2 Drone"]
+        }    
     },
     110: {
         "name": "The Nameless",
@@ -1666,6 +2075,9 @@ MISSION_TABLE = {
         "a-hardest":    5320,
         "a-inferno":    13000,       
         
-        "map":          "high rise (tracks)", 
+        "map":          "high rise (tracks)",
+        "enemies": {
+            "default":  ["Silver Man", "Cosmonaut"]
+        } 
     },
 }

@@ -46,13 +46,9 @@ class EDF5World(World):
     def create_items(self) -> None:
         items.create_all_items(self)
         
-    # Called early in generation to determine the anchor weapons, and give the player their starting missions
+    # Called early in generation to determine the anchor weapons
     def generate_early(self) -> None:
         self.weapon_anchors, self.utility_anchors = get_logic_anchors(self, items.ITEM_DATA)
-        
-        # Should I move this to items.py? Maybe...
-        for mission in range (1, self.options.starting_missions.value + 1):
-            self.multiworld.push_precollected(self.create_item(f"Mission {mission}"))
 
     # Creates a single EDF5 item
     def create_item(self, name: str) -> items.EDF5Item:
@@ -69,4 +65,5 @@ class EDF5World(World):
             "armor_boost_value": self.options.armor_boost_value.value,
             "player_classes": list(self.options.player_classes.value),
             "higher_difficulty_clears_lower": self.options.higher_difficulty_clears_lower.value,
+            "kill_count_checks": self.options.kill_count_checks.value,
         }

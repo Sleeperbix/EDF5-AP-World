@@ -96,3 +96,12 @@ class EDF5Memory:
     def read_utf16(self, address, size=34):
         data = self.read_bytes(address, size)
         return data.decode("utf-16-le").split("\x00", 1)[0]
+    
+    def read_std_wstring(self, address):
+        length = self.read_u64(address + 0x10) # Character count
+        capacity = self.read_u64(address + 0x18) # Max buffer size
+        if length == 0 or length > 256:
+            return ""
+        text_address = self.read_u64(address) if capacity >= 8 else address
+        raw_bytes = self.read_bytes(text_address, length * 2)
+        return raw_bytes.decode("utf-16-le", errors="ignore")

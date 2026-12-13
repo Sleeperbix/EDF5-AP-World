@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, PerGameCommonOptions, Range, Toggle, OptionSet
+from Options import Choice, PerGameCommonOptions, Range, Toggle, OptionSet, OptionError
 from Options import OptionGroup
     
 class PlayerClasses(OptionSet):
@@ -14,6 +14,10 @@ class PlayerClasses(OptionSet):
     valid_keys = {"Ranger", "Wing Diver", "Air Raider", "Fencer"}
     
     default = {"Ranger"}
+    
+    def verify(self, world, player_name, plando_options):
+        if not self.value:
+            raise OptionError("You must select at least one player class.")
     
 class ArmorBoostValue(Range):
     """
@@ -70,6 +74,37 @@ class Difficulties(Choice):
     
     default = option_easy_medium_hard
     
+class QuickStart(Toggle):
+    """
+    When enabled, you will start with random weapons between level 0 and 10.
+    If you're playing as Wing Diver, she will also get a random core between level 0 and 10.
+    """
+    
+    display_name = "Quick Start"
+    
+    default = True
+    
+class QuickStartAmount(Range):
+    """
+    Set the amount of random Quick Start weapons you receive here.
+    """
+    
+    display_name = "Quick Start Amount"
+    
+    range_start = 1
+    range_end = 5
+    default = 2
+    
+class KillCountChecks(Toggle):
+    """
+    Enables 3 additional locations for each of the 27 enemy types.
+    (Teleportation Devices are not included if underground missions are disabled)
+    """
+    
+    display_name = "Kill Count Checks"
+    
+    default = False
+    
 class StartingMissions(Range):
     """
     Set how many missions you have available from the start of the game.
@@ -92,11 +127,40 @@ class HigherDifficultyClearsLower(Toggle):
     
     default = True
     
+class RemoveUndergroundMissions(Toggle):
+    """
+    Removes the 10 underground missions from locations and the item pool.
+    (Mission 1 is not removed)
+    """
+    
+    display_name = "Remove Underground Missions"
+    
+    default = False
+
+class RemoveAirRaiderLockOnWeapons(Toggle):
+    """
+    Removes the Laser Guide Kit and Guide Beacon Gun weapons from the item pool.
+    """
+    
+    display_name = "Remove Air Raider Lock-on Tools"
+    
+    default = True
+    
+class RemoveFencerGuidanceWeapons(Toggle):
+    """
+    Removes the weapons from the item pool that require Air Raider's
+    Laser Guide Kit or Guide Beacon Guns to be able to lock-on to targets.
+    """
+    
+    display_name = "Remove Fencer Guidance Required Weapons"
+    
+    default = True
+
 class LogicWeaponLevel(Toggle):
     """
-    For a mission and it's difficulty to be in logic, a randomly selected level appropriate weapon is required.
+    For a Hardest or Inferno mission to be in logic, a randomly selected level appropriate weapon is required.
     These levels are based on the multiplayer weapon limits.
-    If you're playing a game with Hardest or Inferno enabled, you'll probably want this setting enabled.
+    Playing without this setting can potentially place items in almost impossible locations.
     """
     
     display_name = "Weapon Levels in Logic"
@@ -105,9 +169,9 @@ class LogicWeaponLevel(Toggle):
 
 class LogicArmorAmount(Toggle):
     """
-    For a mission and it's difficulty to be in logic, appropriate armor amounts are required.
+    For a Hardest or Inferno mission to be in logic, appropriate armor amounts are required.
     These amounts are based on the multiplayer armor limits.
-    If you're playing a game with Hardest or Inferno enabled, you'll probably want this setting enabled.
+    Playing without this setting can potentially place items in almost impossible locations.
     """
     
     display_name = "Armor Amount in Logic"
@@ -120,9 +184,15 @@ class LogicArmorAmount(Toggle):
 class EDF5Options(PerGameCommonOptions):
     player_classes: PlayerClasses
     armor_boost_value: ArmorBoostValue
+    quick_start: QuickStart
+    quick_start_amount: QuickStartAmount
+    kill_count_checks: KillCountChecks
     difficulties: Difficulties
     starting_missions: StartingMissions
     higher_difficulty_clears_lower: HigherDifficultyClearsLower
+    remove_underground_missions: RemoveUndergroundMissions
+    remove_air_raider_lockon_weapons: RemoveAirRaiderLockOnWeapons
+    remove_fencer_guidance_weapons: RemoveFencerGuidanceWeapons
     weapon_levels_in_logic: LogicWeaponLevel
     armor_amount_in_logic: LogicArmorAmount
 
@@ -131,14 +201,14 @@ class EDF5Options(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "Gameplay Options",
-        [PlayerClasses, ArmorBoostValue, Difficulties],
+        [PlayerClasses, KillCountChecks],
     ),
     OptionGroup(
         "Mission Options",
-        [StartingMissions, HigherDifficultyClearsLower],
+        [Difficulties, StartingMissions, HigherDifficultyClearsLower, RemoveUndergroundMissions],
     ),
     OptionGroup(
-        "Logic",
-        [LogicWeaponLevel, LogicArmorAmount]
+        "Weapon & Armor Settings",
+        [QuickStart, QuickStartAmount, RemoveAirRaiderLockOnWeapons, RemoveFencerGuidanceWeapons, LogicWeaponLevel, ArmorBoostValue, LogicArmorAmount]
     )
 ]

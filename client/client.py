@@ -7,6 +7,8 @@ from CommonClient import CommonContext as SuperContext
 from NetUtils import ClientStatus
 from .memory import EDF5Memory
 from .offsets import *
+from ..locations import enemy_kill_thresholds
+from ..mission_table import ENEMY_NAME_MAPPING
 
 LOCATION_NAME_TO_ID = {}
 
@@ -26,6 +28,12 @@ for mission in range(1, 111):
             name = (f"Mission {mission} - {difficulty} ({playerClass})") 
             LOCATION_NAME_TO_ID[name] = idCounter
             idCounter += 1
+            
+for enemy, thresholds, in enemy_kill_thresholds.items():
+    for threshold in thresholds:
+        name = (f"Kill Count - {enemy} ({threshold:,})")
+        LOCATION_NAME_TO_ID[name] = idCounter
+        idCounter += 1
 
 class EDF5Context(SuperContext):
     game = "Earth Defense Force 5"
@@ -128,8 +136,9 @@ class EDF5Client:
             self.ap_active = (
                 self.get_active_save_name() is True if self.connected else False
             )
-
+            
             if self.connected and self.ctx.ap_connected and self.ap_active:
+                # We are connected, time for the main loop. There's a 1 second delay before anything happens for stability purposes (although this might be redundant now)
                 try:
                     if self.just_connected:
                         await asyncio.sleep(1)
@@ -301,7 +310,8 @@ class EDF5Client:
         locations = set()
         # Get the selected classes from the slot data (What the player picked). Ranger is the default/fallback in case something goes wrong
         selected_classes = self.ctx.slot_data.get("player_classes", ["Ranger"])
-        higher_clears_lower = self.ctx.slot_data.get("higher_difficulty_clears_lower", True)        
+        higher_clears_lower = self.ctx.slot_data.get("higher_difficulty_clears_lower", True)
+             
         
         # Loop through all missions
         for mission in range(1, 111):
@@ -346,9 +356,71 @@ class EDF5Client:
                     
             if mission_cleared:
                 locations.add(LOCATION_NAME_TO_ID[f"Mission {mission} - Cleared"])
-                                
+                        
+        killcounts = self.get_kill_counts()
+        for raw_enemy_name, kill_value in sorted(killcounts.items()):
+            if "KillCount" in raw_enemy_name:
+                # Now we must convert the memory version of the enemy names into the AP names (e.g Carrier1KillCount > Teleportation Ship)
+                temp_name = raw_enemy_name[:-9] # Remove KillCount from the name
+                # logger.info(f"{temp_name}: {kill_value}")
+                if temp_name in ENEMY_NAME_MAPPING: # Check for the current enemy name in this dictionary (It's going to be in there, but on the off chance something goes wrong, better safe than sorry)
+                    enemy_name = ENEMY_NAME_MAPPING.get(temp_name)
+                    # logger.info(f"{enemy_name}: {kill_value}")
+                    # Now we have the final correct name, we check how many kills each has, and compare it against the enemy_kill_thresholds from locations.py.
+                    
+                    if enemy_name in enemy_kill_thresholds:
+                        for kill_threshold in enemy_kill_thresholds[enemy_name]:
+                            #logger.info(f"{enemy_name} | {kill_value} | {kill_threshold}")
+                            if kill_value >= kill_threshold:
+                                #logger.info(f"Kill {enemy_name} {kill_threshold} achieved.")
+                                locations.add(LOCATION_NAME_TO_ID[f"Kill Count - {enemy_name} ({kill_threshold:,})"])
+        
         return locations
         
+        
+        # ----------------- #
+        # KILL COUNT CHECKS #
+        # ----------------- #
+        
+    def get_kill_counts(self):
+        kill_count_checks = self.ctx.slot_data.get("kill_count_checks", False)   
+        if kill_count_checks:
+            # Get current kill counts
+            player_data = self.memory.get_player_data_base()
+            if not player_data:
+                return {}                
+            map_head = self.memory.read_u64(player_data + 0x14A10)
+            if not map_head:
+                return {}
+            root = self.memory.read_u64(map_head + 0x08)
+            
+            results = {}
+            stack = [root]
+            visited = set()
+            
+            while stack:
+                node = stack.pop()
+                if not node or node == map_head or node in visited:
+                    continue
+                is_nil = self.memory.read_u8(node + 0x19)
+                if is_nil:
+                    continue
+            
+                visited.add(node)
+                
+                enemy_name = self.memory.read_std_wstring(node + 0x20)
+                count = self.memory.read_i32(node + 0x44)
+                if enemy_name:
+                    results[enemy_name] = count
+                    
+                left = self.memory.read_u64(node + 0x00)
+                right = self.memory.read_u64(node + 0x10)
+                stack.append(left)
+                stack.append(right)
+            
+            return results
+        return {}
+                    
     # ----------------------------------- #        
     #           Item Processing           #
     # ----------------------------------- #

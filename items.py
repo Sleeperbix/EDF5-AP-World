@@ -10,6 +10,7 @@ from .item_tables.items_ranger import RANGER_ITEMS
 from .item_tables.items_wingdiver import WINGDIVER_ITEMS
 from .item_tables.items_fencer import FENCER_ITEMS
 from .item_tables.items_airraider import AIRRAIDER_ITEMS
+from .mission_table import UNDERGROUND_MISSIONS
 
 if TYPE_CHECKING:
     from .world import EDF5World
@@ -21,6 +22,14 @@ ITEM_DATA = {
     **FENCER_ITEMS,
     **AIRRAIDER_ITEMS,
 }
+
+QUICK_START_EXCLUDED_TYPES = {
+    "Ranger":     ["Special", "Support Equipment", "Bike", "Tank", "Helicopter"],
+    "Wing Diver": ["Special", "Plasma Core"],
+    "Fencer":     ["Shield", "Enhanced Booster", "Enhanced Shield", "Enhanced Cannon", "Enhanced Exoskeleton"],
+    "Air Raider": ["Stationary Weapon", "Support Equipment", "Special", "Tank", "Powered Exoskeleton", "Special Weapon", "Helicopter", "Ground Vehicle"],
+}
+QUICK_START_MAX_LEVEL = 10
 
 # Find each items name, and their ID.
 ITEM_NAME_TO_ID = {    
@@ -34,14 +43,9 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     for name, data in ITEM_DATA.items()
 }
 
-# Each Item instance must correctly report the "game" it belongs to.
-# To make this simple, it is common practice to subclass the basic Item class and override the "game" field.
 class EDF5Item(Item):
     game = "Earth Defense Force 5"
 
-# Ontop of our regular itempool, our world must be able to create arbitrary amounts of filler as requested by core.
-# To do this, it must define a function called world.get_filler_item_name(), which we will define in world.py later.
-# For now, let's make a function that returns the name of a random filler item here in items.py.
 def get_random_filler_item_name(world: EDF5World) -> str:
     return "Armor Boost"
 
@@ -60,21 +64,45 @@ def create_item_with_correct_classification(world: EDF5World, name: str) -> EDF5
     
     return EDF5Item(name, classification, item.id, world.player)    
 
-# With those two helper functions defined, let's now get to actually creating and submitting our itempool.
 def create_all_items(world: EDF5World) -> None:
     # Create itempool      
     itempool:list[Item] = []
     
-    selected_classes = world.options.player_classes.value
+    selected_classes = world.options.player_classes.value 
     selected_difficulties = world.options.difficulties.value + 1 # Add 1 to bring it inline with the difficulty values on the item tables
+    
+    # ----------------- #
+    # STARTING MISSIONS #
+    # ----------------- #
+      
+    # This is also 109 because we don't want 110 to randomly appear in the itempool (for now)
+    total_missions_no = 109 # Change this if for whatever reason the total missions changes (e.g. adding dlc missions)
     
     # Import in the missions the player has selected to start with, from the options file
     starter_missions_no = world.options.starting_missions.value
-    total_missions_no = 109 # Change this if for whatever reason the total missions changes (e.g. adding dlc missions)
-    # This is also 109 because we don't want 110 to randomly appear in the itempool (for now)
+    # If the player has selected to not play underground missions, we need to increase this value if they are starting with more than 1 mission (because we will remove mission 2, so they need another mission to compensate)
+    if world.options.remove_underground_missions and starter_missions_no >= 2:
+        starter_missions_no += 1
     
+    for mission in range (1, starter_missions_no + 1):
+        if world.options.remove_underground_missions and mission in UNDERGROUND_MISSIONS: # Literally just to remove mission 2, we keep mission 1 because that's free real estate
+            continue
+        world.multiworld.push_precollected(world.create_item(f"Mission {mission}"))
+        
     for x in range (starter_missions_no + 1, total_missions_no + 1):
         itempool.append(world.create_item(f"Mission {x}"))
+        
+    # --------------------------- #
+    # REMOVE UNDERGROUND MISSIONS #
+    # --------------------------- #
+    
+    if world.options.remove_underground_missions:
+        missions_to_remove = {f"Mission {mission}" for mission in UNDERGROUND_MISSIONS}
+        itempool[:] = [item for item in itempool if item.name not in missions_to_remove]
+        
+    # ---------------- #
+    # BIG ARMOR BOOSTS #
+    # ---------------- #
     
     # Create 20 Big Armor Boosts, which should be enough to clear all missions on inferno
     # These should only be created if hardest and inferno are in the logic
@@ -82,17 +110,17 @@ def create_all_items(world: EDF5World) -> None:
         for x in range(20):
             itempool.append(world.create_item("Big Armor Boost"))
     
-    # Then check for the classes the player has selected to play as, starting with Ranger    
+    # ----------- #
+    # CLASS ITEMS #
+    # ----------- #
     
+    # Then check for the classes the player has selected to play as, starting with Ranger        
     if "Ranger" in selected_classes:
         for item_name, item_data in ITEM_DATA.items():
-            if item_data.player_class == "Ranger":
-                # Check if the items under Ranger have "bonus" as dlc_type. Bonus refers to DLC weapons (not mission pack DLC)
-                if item_data.dlc_type not in ["bonus"]:
-                    # Check if the item is unobtainable. Unobtainable items are usually items you can't get normally (such as 'Empty', for the bike slot)
-                    if item_data.unobtainable != 1:
-                        # Check if the item should be obtainable on the selected difficulties. E.g. difficulty 2 items are obtainable on Easy, Normal, Hard, and Hardest (Not Inferno)
-                        if item_data.difficulty <= selected_difficulties:
+            if item_data.player_class == "Ranger": 
+                if item_data.dlc_type not in ["bonus"]: # Check if the items under Ranger have "bonus" as dlc_type. Bonus refers to DLC weapons (not mission pack DLC)
+                    if item_data.unobtainable != 1: # Check if the item is unobtainable. Unobtainable items are usually items you can't get normally (such as 'Empty', for the bike slot)
+                        if item_data.difficulty <= selected_difficulties: # Check if the item should be obtainable on the selected difficulties. E.g. difficulty 2 items are obtainable on Easy, Normal, Hard, and Hardest (Not Inferno)
                             itempool.append(world.create_item(item_name))
     
     if "Wing Diver" in selected_classes:
@@ -106,9 +134,10 @@ def create_all_items(world: EDF5World) -> None:
     if "Fencer" in selected_classes:
         for item_name, item_data in ITEM_DATA.items():
             if item_data.player_class == "Fencer":                
-                if item_data.dlc_type not in ["bonus"]:
-                    # Unobtainable for Fencer includes items he starts with, but don't actually have a star rating to them (his cells/boosters), so receiving them as an item would be pointless
-                    if item_data.unobtainable != 1:
+                if item_data.dlc_type not in ["bonus"]:                    
+                    if item_data.unobtainable != 1: # Unobtainable for Fencer includes items he starts with, but don't actually have a star rating to them (his cells/boosters), so receiving them as an item would be pointless
+                        if world.options.remove_fencer_guidance_weapons and item_data.other_type in ["lock-on"]: # This removes Fencer's guidance required weapons from the item pool
+                            continue
                         if item_data.difficulty <= selected_difficulties:
                             itempool.append(world.create_item(item_name))
                             
@@ -117,9 +146,55 @@ def create_all_items(world: EDF5World) -> None:
             if item_data.player_class == "Air Raider":
                 if item_data.dlc_type not in ["bonus"]:
                     if item_data.unobtainable != 1:
-                        if item_data.other_type not in ["Targeting Tool"]: # This currently removes the Air Raiders targeting tools from item generation
-                            if item_data.difficulty <= selected_difficulties:
-                                itempool.append(world.create_item(item_name))
+                        if world.options.remove_air_raider_lockon_weapons and item_data.other_type in ["Targeting Tool"]: # This removes the Air Raiders targeting tools from the item pool
+                            continue
+                        if item_data.difficulty <= selected_difficulties:
+                            itempool.append(world.create_item(item_name))      
+                            
+    # ------------------- #                                
+    # QUICK START WEAPONS #
+    # ------------------- #
+    
+    if world.options.quick_start:
+        amount = world.options.quick_start_amount.value
+        
+        # Each class gets X free weapons, between levels 0 and 10
+        for player_class in sorted(selected_classes):
+            excluded_types = QUICK_START_EXCLUDED_TYPES[player_class]
+            
+            candidates = []
+            for item in itempool:
+                data = ITEM_DATA.get(item.name)
+                if data is None or data.player_class != player_class:
+                    continue
+                if data.weapon_type in excluded_types:
+                    continue
+                if data.level is None or data.level > QUICK_START_MAX_LEVEL:
+                    continue
+                candidates.append(item)         
+                        
+            chosen = world.random.sample(candidates, min(amount, len(candidates)))
+            for item in chosen:
+                itempool.remove(item)
+                world.multiworld.push_precollected(item)
+        
+        # Wing Diver also gets a free core (still between 0 and 10)
+        if "Wing Diver" in selected_classes:
+            cores = []
+            for item in itempool:
+                data = ITEM_DATA.get(item.name)
+                if data is None or data.player_class != "Wing Diver" or data.weapon_type != "Plasma Core":
+                    continue
+                if data.level is None or data.level > QUICK_START_MAX_LEVEL:
+                    continue
+                cores.append(item)
+            core = world.random.choice(cores)
+            itempool.remove(core)
+            world.multiworld.push_precollected(core)
+
+    # ------------- #
+    # VICTORY ITEMS #
+    # ------------- #
 
     # Set "Mission 110" and "Victory" to be given upon clearing Mission 109 and Mission 110
     # This will become conditional at some point, based on what victory condition the player picks
@@ -142,21 +217,12 @@ def create_all_items(world: EDF5World) -> None:
 
     # The length of our itempool is easy to determine, since we have it as a list.
     number_of_items = len(itempool)
-
-    # The number of locations is also easy to determine, but we have to be careful.
-    # Just calling len(world.get_locations()) would report an incorrect number, because of our *event locations*.
-    # What we actually want is the number of *unfilled* locations. Luckily, there is a helper method for this:
+    
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
 
     # Now, we just subtract the number of items from the number of locations to get the number of empty item slots.
     needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
 
     # Finally, we create that many filler items and add them to the itempool.
-    # To create our filler, we could just use world.create_item("Confetti Cannon").
-    # But there is an alternative that works even better for most worlds, including APQuest.
-    # As discussed above, our world must have a get_filler_item_name() function defined,
-    # which must return the name of an infinitely repeatable filler item.
-    # Defining this function enables the use of a helper function called world.create_filler().
-    # You can just use this function directly to create as many filler items as you need to complete your itempool.
     itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
     world.multiworld.itempool += itempool

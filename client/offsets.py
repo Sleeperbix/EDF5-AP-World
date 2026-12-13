@@ -36,7 +36,7 @@ WEAPON_UNLOCK_DATA = bytes([
 WEAPON_TABLES = {
     "Ranger":       {"start_id": 120,  "end_id": 446,  "start_offset": 0xEA0C},
     "Wing Diver":   {"start_id": 500,  "end_id": 760,  "start_offset": 0xF960},
-    "Fencer":       {"start_id": 800,  "end_id": 1008, "start_offset": 0x1059C},
+    "Fencer":       {"start_id": 800,  "end_id": 1010, "start_offset": 0x1059C},
     "Air Raider":   {"start_id": 1100, "end_id": 1414, "start_offset": 0x10F80}
 }
 
