@@ -362,10 +362,10 @@ class EDF5Client:
             if "KillCount" in raw_enemy_name:
                 # Now we must convert the memory version of the enemy names into the AP names (e.g Carrier1KillCount > Teleportation Ship)
                 temp_name = raw_enemy_name[:-9] # Remove KillCount from the name
-                # logger.info(f"{temp_name}: {kill_value}")
+                #logger.info(f"{temp_name}: {kill_value}")
                 if temp_name in ENEMY_NAME_MAPPING: # Check for the current enemy name in this dictionary (It's going to be in there, but on the off chance something goes wrong, better safe than sorry)
                     enemy_name = ENEMY_NAME_MAPPING.get(temp_name)
-                    # logger.info(f"{enemy_name}: {kill_value}")
+                    #logger.info(f"{enemy_name}: {kill_value}")
                     # Now we have the final correct name, we check how many kills each has, and compare it against the enemy_kill_thresholds from locations.py.
                     
                     if enemy_name in enemy_kill_thresholds:

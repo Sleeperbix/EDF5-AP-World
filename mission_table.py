@@ -91,7 +91,7 @@ ENEMY_NAME_MAPPING = {
     "MotherShip": "Mothership",
     "Nephila": "Aranea",
     "ShieldBearer": "Shield Bearer",
-    "TeleportationAnchor": "Teleportation Anchor",
+    "TeleportionAnchor": "Teleportation Anchor",
 }
 
 MISSION_TABLE = {
