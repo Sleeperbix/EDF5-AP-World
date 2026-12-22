@@ -11,34 +11,35 @@ if TYPE_CHECKING:
 LOCATION_NAME_TO_ID = {}
 
 # Enemy names and thresholds for Kill Count checks
+# (approx total killable appearances in game | average amount per mission they appear in)
 enemy_kill_thresholds = {
-    "Ant": [100, 500, 1500],
-    "Spider": [100, 500, 1500],
-    "Bee": [100, 500, 1500],
-    "Roller": [100, 500, 1500],
-    "Mother Monster": [3, 15, 50],
-    "King": [3, 15, 50],
-    "Queen": [3, 15, 50],
-    "Aranea": [5, 20, 75],
-    "Hive": [1, 2, 3],
-    "Tadpole": [50, 150, 500],
-    "Giant Tadpole": [3, 15, 50],
-    "Colonist": [10, 100, 300],
-    "Cosmonaut": [10, 100, 300],
-    "Drone": [50, 250, 500],
-    "Red Drone": [3, 15, 50],
-    "Type 2 Drone": [25, 75, 300],
-    "Imperial Drone": [3, 15, 50],
-    "Shield Bearer": [5, 20, 100],
-    "Deroy": [5, 20, 100],
-    "Outpost Base": [1, 2, 3],
-    "Teleportation Device": [3, 15, 50],
-    "Teleportation Ship": [5, 25, 100],
-    "Teleportation Anchor": [10, 100, 300],
-    "Erginus": [1, 10, 25],
-    "Archelus": [1, 10, 25],
-    "Mothership": [1, 2, 3],
-    "Silver Man": [1, 2, 3],
+    "Ant": [100, 500, 1500], # (7088 | 107)
+    "Spider": [100, 500, 1500], # (3434 | 73)
+    "Bee": [100, 500, 1500], # (2164 | 94)
+    "Roller": [50, 200, 600], # (973 | 51)
+    "Mother Monster": [1, 10, 25], # (25 | 4)
+    "King": [1, 3, 10], # (14 | 3)
+    "Queen": [1, 3, 10], # (16 | 3)
+    "Aranea": [5, 20, 50], # (64 | 9)
+    "Hive": [1, 2, 3], # (1 | 1)
+    "Tadpole": [100, 300, 800], # (1573 | 93)
+    "Giant Tadpole": [1, 3, 10], # (12 | 3)
+    "Colonist": [10, 100, 300], # (519 | 14)
+    "Cosmonaut": [10, 100, 250], # (365 | 14)
+    "Drone": [100, 300, 800], # (1433 | 65)
+    "Red Drone": [1, 3, 10], # (12 | 4)
+    "Type 2 Drone": [25, 75, 300], # (373 | 46)
+    "Imperial Drone": [1, 5, 15], # (16 | 4)
+    "Shield Bearer": [1, 10, 25], # (29 | 4)
+    "Deroy": [5, 20, 50], # (60 | 8)
+    "Outpost Base": [1, 2, 3], # (1 | 1)
+    "Teleportation Device": [1, 5, 15], # (18 | 9)
+    "Teleportation Ship": [5, 20, 50], # (64 | 5)
+    "Teleportation Anchor": [10, 25, 100], # (113 | 13)
+    "Erginus": [1, 3, 10], # (12 | 3)
+    "Archelus": [1, 3, 10], # (9 | 3)
+    "Mothership": [1, 2, 3], # (1 | 1)
+    "Silver Man": [1, 2, 3], # (1 | 1)
 }
 
 # The next unused AP location ID. Counter is incremented each time a new location is assigned an ID

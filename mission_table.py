@@ -1156,7 +1156,8 @@ MISSION_TABLE = {
         
         "map":          "high rise (tracks)",
         "enemies": {
-            "default":  ["Ant", "Shield Bearer", "Cosmonaut", "Colonist"]
+            "default":  ["Ant", "Shield Bearer", "Cosmonaut"],
+            "hardest":  ["Colonist"]
         }
     },
     60: {
@@ -1336,7 +1337,8 @@ MISSION_TABLE = {
         
         "map":          "housing complex", 
         "enemies": {
-            "default":  ["Spider", "King", "Cosmonaut"]
+            "default":  ["Spider", "King"],
+            "hardest":  ["Cosmonaut"]
         }
     },
     70: {
@@ -2059,7 +2061,8 @@ MISSION_TABLE = {
         
         "map":          "suburbs",
         "enemies": {
-            "default":  ["Mothership", "Teleportation Ship", "Ant", "Spider", "Roller", "Drone", "Colonist", "Cosmonaut", "Tadpole", "Giant Tadpole", "Type 2 Drone"]
+            "default":  ["Mothership", "Teleportation Ship", "Ant", "Spider", "Roller", "Drone", "Colonist", "Cosmonaut", "Tadpole", "Type 2 Drone"],
+            "hardest":  ["Giant Tadpole"]
         }    
     },
     110: {

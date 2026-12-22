@@ -2,19 +2,10 @@
 
 This is a work in progress Archipelago implementation (V0.2.0) for Earth Defense Force 5 (also known as EDF5).
 
-### Version 0.2.0 Changes
-- Added Enemy Kill Count locations
-- Added Quick Start option
-- Added Remove Underground Missions option
-- Added Remove Air Raider Lock-on Tools option
-- Added Remove Fencer Guidance Required Weapons option
-- Fixed missing Fencer weapons and IDs
-- Repositioned options in YAML / Option Creator page
-
 ## Requirements
 
 - Windows
-- An installation of EDF5 (Steam)
+- An installation of EDF5 (https://store.steampowered.com/app/1007040/EARTH_DEFENSE_FORCE_5/)
 - The latest version of Archipelago (https://github.com/ArchipelagoMW/Archipelago/releases)
 - The EDF5 AP World file (https://github.com/Sleeperbix/EDF5-AP-World/releases)
 - A spare save slot in EDF5 (preferably not slot 4)
@@ -64,7 +55,7 @@ For example:
 - Playing as Fencer with Hard difficulty: 110 + ((110 x 3) x 1) = 440 checks.
 - Playing as Ranger, Wing Diver, Air Raider and Fencer, with Inferno difficulty: 110 + ((110 x 5) x 4) = 2310 checks.
 
-**I would recommend not selecting all four classes and all difficulties (unless your host knows you are doing this), as this will very likely be a LONG game.**
+**I would recommend not selecting all four classes and all difficulties for a sync game (unless your host knows you are doing this), as this will very likely be a LONG game.**
 
 
 There are also optional checks you can enable in your YAML file for reaching certain enemy kill counts. This setting adds up to 81 additional checks (3 checks for each of the 27 enemy types).
@@ -86,9 +77,9 @@ I have not tried this implementation in multiplayer, nor do I currently intend f
 
 As the game transitions from the title screen to the screen where you select a save, it briefly loads each save file’s name into memory as the active save. However, it never unloads save 4, which means while you are on the 'select a save screen', the game thinks you are actually in save 4.
 
-This isn’t usually an issue, but the way I have coded this implementation has the client check which file is the active save file and only making changes to the game’s memory if the active save file is “EDF5-AP”, as a means of protecting other save files from being messed around with.
+This isn’t usually an issue, but the way I have coded this implementation has the client check which file is the active save file, and only making changes to the game’s memory if the active save file is named “EDF5-AP”, as a means of protecting other save files from being messed around with.
 
-I haven’t noticed any major issues as a result of this from testing, but I find it better to err on the side of caution. It’s up to you if you use save slot 4 ultimately, but remember my warning.
+I haven’t noticed any issues as a result of this from testing, but I find it better to err on the side of caution. It’s up to you if you use save slot 4 ultimately, but remember my warning.
 
 ## Known Issues
 
@@ -102,16 +93,18 @@ I haven’t noticed any major issues as a result of this from testing, but I fin
 
 I intend to add a number of features to this AP implementation in the future, such as:
 
-- A separate EDF5 mod that speeds up missions in specific ways (e.g. making NPCs move faster), lists recommended weapon and armor, and lists enemies in the mission
-- Additional mission/weapon logic for each of the classes
+- A separate EDF5 mod that speeds up missions in specific ways (e.g. making NPCs move faster), lists recommended weapon and armor, and lists enemies in the mission description
+- A rework/additional mission/weapon logic for each of the classes
 - An option to remove armor and weapon crates (so you can only use weapons you receive from AP)
-- Progressive Weapons (as opposed to specific weapons as items)
+- An option to enable Progressive Weapons (as opposed to specific weapons as items)
 - Classes as items (for games with more than one class enabled, you have to unlock them)
 - Other victory conditions (e.g. collecting X ‘EDF Emblems’ to win)
 - An option to choose what difficulty you must clear Mission 110 on to win
 - Ingame AP messages
 - Deathlink
 - Traps and other useful items (e.g. fully restore armor in mission)
+- An option to set the amount of kill count locations per enemy
+- An option to scale the amount of kill count values per enemy
 
 ## AI Disclosure
 
