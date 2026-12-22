@@ -1,6 +1,6 @@
 # Earth Defense Force 5 Archipelago
 
-This is a work in progress Archipelago implementation (V0.2.0) for Earth Defense Force 5 (also known as EDF5).
+This is a work in progress Archipelago implementation (v0.2.2) for Earth Defense Force 5 (also known as EDF5).
 
 ## Requirements
 
